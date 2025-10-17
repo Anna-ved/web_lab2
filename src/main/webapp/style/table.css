@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ffe7b7;
+    font-family: 'Cormorant Garamond', serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 24px;
+}
+
+.validation-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+#table {
+    width: 90%;
+    text-align: center;
+    vertical-align: middle;
+    border-collapse: collapse;
+    margin: 25px 40px 25px 0;
+    min-width: 400px;
+    table-layout: auto;
+    font-family: Lora, serif;
+    font-size: 20px;
+}
+
+#table thead tr {
+    background-color: #f6983e;
+    color: #485c8b;
+    text-align: center;
+    font-weight: bold;
+}
+
+#table th,
+#table td {
+    padding: 12px 15px;
+}
+
+#table tbody tr {
+    border-bottom: 2px solid #f6983e;
+    color: #485c8b;
+}
+
+.home {
+    background: #6f8ab7;
+    border: 0;
+    border-radius: 20px;
+    width: 180px;
+    height: 40px;
+    color: #f6983e;
+    font-family: Lora, serif;
+    font-size: 20px;
+    margin: 10px;
+}
+
+.home:hover {
+    background: #f6983e;
+    color: #6f8ab7;
+}

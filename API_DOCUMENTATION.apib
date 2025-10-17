@@ -1,0 +1,498 @@
+FORMAT: 1A
+HOST: http://0.0.0.0:4718/web2
+
+# Лабораторная работа 2 по веб-программированию
+
+API для проверки попадания точки в область на координатной плоскости. Построено на сервлетах и JSP по шаблону MVC.
+
+## Group Начало работы
+
+### Требования
++ Java 8 или выше
++ Сервер приложений WildFly
++ Современный веб-браузер
+
+### Настройка
+1. Разверните приложение на сервере WildFly.
+2. Убедитесь, что порты настроены согласно portbase (по умолчанию 4718).
+3. Доступ к HTTP listener должен быть открыт для всех IP.
+
+### Аутентификация
+**Не требуется**. API открыт для всех запросов без аутентификации.
+
+### Базовый URL
+Все endpoint-ы доступны по базовому URL: `http://0.0.0.0:4718/web2`
+
+### Примеры использования
+Поскольку аутентификация не требуется, запросы отправляются напрямую:
+
+#### Пример на JavaScript
+```javascript
+// Прямой GET-запрос без заголовков аутентификации
+fetch('http://0.0.0.0:4718/web2/controller?x=1&y=2&r=3')
+  .then(response => response.text())
+  .then(html => console.log(html));
+```
+## Group Параметры
+
+### Параметры с которыми работает программа(принадлежат классу Point)
+
++ `x`: -3 (double) - Координата X (-5, -4, -3, -2, -1, 0, 1, 2, 3)
++ `y`: 2.5 (double) - Координата Y (-3 ≤ y ≤ 3)
++ `r`: 2 (double) - Радиус (1.0, 1.5, 2.0, 2.5, 3.0)
++ `hit`: true (boolean) - Результат проверки попадания
++ `timestamp`: "2024-01-15 14:30:25" (string) - Время проверки
++ `executionTime`: 12.5 (double) - Время выполнения в мс
+
+## Group Условия проверки
+
+### Алгоритм проверки попадания
+
+#### Прямоугольная область
++ Условие: `x ≥ 0 и y ≤ 0 и x ≤ r и y ≥ -r`
++ Описание: Прямоугольник в четвертой четверти
+
+#### Треугольная область
++ Условие: `x ≤ 0 и y ≤ 0 и x ≥ -r и y ≥ -r и y ≥ -x - r`
++ Описание: Треугольник в третьей четверти
+
+#### Круговая область
++ Условие: `x ≤ 0 и y ≥ 0 и x² + y² ≤ (r/2)²`
++ Описание: Четверть круга во второй четверти
+
+## Group HTTP-сессии
+
+### Хранение результатов
+
+#### Сессия пользователя
++ Атрибут: `results` (array[Point]) - История всех проверок
++ Атрибут: `lastPoint` (Point) - Последняя проверенная точка
+
+## Group Эндпоинты
+
+## Controller [/controller{?x,y,r}]
+
+Единая точка входа. Без параметров возвращает JSP-форму (index.jsp). С параметрами x, y, r перенаправляет на /areaCheck.
+
++ Parameters
+    + x (number, optional) - Координата X точки, возможные значения: -5, -4, -3, -2, -1, 0, 1, 2, 3
+    + y (number, optional) - Координата Y точки, значения от -3 до 3
+    + r (number, optional) - Радиус области, возможные значения: 1, 1.5, 2, 2.5, 3
+
+### Get Form [GET]
+
+`http://0.0.0.0:4718/web2/controller`.
+
++ Response 200 (text/html)
+
+    + Headers
+
+            Location: /web2/index.jsp
+
+    + Body
+
+            <html lang="ru">
+            <body>
+                <main id="main-content">
+                  <form action="controller" method="GET">
+                    <div class="users-choice">
+                      <label>Выберите X</label>
+                      <div class="choice-x">
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="-5" />
+                          <div class="radio">
+                            <span>-5</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="-4" />
+                          <div class="radio">
+                            <span>-4</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="-3" />
+                          <div class="radio">
+                            <span>-3</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="-2" />
+                          <div class="radio">
+                            <span>-2</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="-1" />
+                          <div class="radio">
+                            <span>-1</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="0" />
+                          <div class="radio">
+                            <span>0</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="1" />
+                          <div class="radio">
+                            <span>1</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="2" />
+                          <div class="radio">
+                            <span>2</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="x" value="3" />
+                          <div class="radio">
+                            <span>3</span>
+                          </div>
+                        </label>
+                        <br /><br />
+                      </div>
+
+                      <div class="choice-y">
+                        <label>Введите Y</label>
+                        <label>
+                          <input
+                                  type="text"
+                                  placeholder="Введите значение от -3 до 3"
+                                  name="y"
+                          />
+                        </label>
+                        <span id="errorMessage" style="color: red"></span>
+                      </div>
+
+                      <label>Выберите R</label>
+                      <div class="choice-r">
+                        <label class="custom-radio">
+                          <input type="radio" name="r" value="1" />
+                          <div class="radio">
+                            <span>1</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="r" value="1.5" />
+                          <div class="radio">
+                            <span>1.5</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="r" value="2" />
+                          <div class="radio">
+                            <span>2</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="r" value="2.5" />
+                          <div class="radio">
+                            <span>2.5</span>
+                          </div>
+                        </label>
+                        <label class="custom-radio">
+                          <input type="radio" name="r" value="3" />
+                          <div class="radio">
+                            <span>3</span>
+                          </div>
+                        </label>
+                      </div>
+                      <div class="helper">
+                        <input type="submit" value="Отправить" class="btn" />
+                        <input type="reset" name="" value="Очистить" /><br /><br />
+                      </div>
+                    </div>
+                  </form>
+                  <form>
+                    <div class="graph">
+                      <p>Координатная плоскость:</p>
+                      <svg id="area-graph" width="300px" height="350px" style="cursor: pointer">
+                        <!-- Оси -->
+                        <line x1="0" x2="300" y1="150" y2="150"></line>
+                        <line x1="150" x2="150" y1="0" y2="300"></line>
+                        <text x="285" y="135">X</text>
+                        <text x="160" y="15">Y</text>
+                        <polygon points="150,0 145,15 155,15"></polygon>
+                        <polygon points="300,150 285,145 285,155"></polygon>
+                        <!-- Фигуры -->
+                        <polygon
+                                points="150,150 250,150 250,250 150,250"
+                                fill="#6f8ab7"
+                        ></polygon>
+                        <path
+                                d="M 150 150 L 100 150 C 100 120 120 100 150 100 Z"
+                                fill="#6f8ab7"
+                        ></path>
+                        <polygon points="150,150 50,150 150,250" fill="#6f8ab7"></polygon>
+                        <!-- Палочки -->
+                        <line x1="50" x2="50" y1="143" y2="157"></line>
+                        <line x1="100" x2="100" y1="143" y2="157"></line>
+                        <line x1="200" x2="200" y1="143" y2="157"></line>
+                        <line x1="250" x2="250" y1="143" y2="157"></line>
+                        <line x1="143" x2="157" y1="50" y2="50"></line>
+                        <line x1="143" x2="157" y1="100" y2="100"></line>
+                        <line x1="143" x2="157" y1="200" y2="200"></line>
+                        <line x1="143" x2="157" y1="250" y2="250"></line>
+                        <!-- Значения R на оси X -->
+                        <text x="40" y="138">-R</text>
+                        <text x="85" y="138">-R/2</text>
+                        <text x="190" y="138">R/2</text>
+                        <text x="245" y="138">R</text>
+                        <!-- Значения R на оси Y -->
+                        <text x="162" y="54">R</text>
+                        <text x="162" y="104">R/2</text>
+                        <text x="162" y="204">-R/2</text>
+                        <text x="162" y="254">-R</text>
+                        <!-- Точка -->
+                        <circle
+                                id="dot"
+                                cx="150"
+                                cy="150"
+                                r="5"
+                                fill="#red"
+                                style="display: none"></circle>
+                      </svg>
+                    </div>
+                  </form>
+                  <div id="error-message" style="display: none; color: red;"></div>
+                  <script>
+                    function showError(message) {
+                      const errorDiv = document.getElementById('error-message');
+                      if (errorDiv) {
+                        errorDiv.innerHTML = message;
+                        errorDiv.style.display = 'block';
+
+                        setTimeout(() => {
+                          errorDiv.style.display = 'none';
+                        }, 5000);
+                      }
+                    }
+                  </script>
+                  <script src="index.js"></script>
+                </main>
+            </body>
+            </html>
+
++ Response 302 (text/html)
+
+    + Headers
+
+            Location: /web2/areaCheck?x={x}&y={y}&r={r}
+
+    + Body
+
+            (Перенаправление на сервелет занимающийся проверкой попадания)
+
++ Request Invalid request
+
++ Response 404 (text/html)
+
+    + Headers
+
+            Location: /web2/error.jsp
+
+    + Body
+
+            <!DOCTYPE html>
+            <html lang="ru">
+            <head>
+                <meta charset="UTF-8">
+                <title>Error</title>
+            </head>
+            <body>
+                <center>
+                    <h1>Error</h1>
+                    <h2>Страница не найдена</h2>
+                </center>
+            </body>
+            </html>
+
++ Request Internal error
+
++ Response 500 (text/html)
+
+    + Headers
+
+            Location: /web2/error.jsp
+
+    + Body
+
+            <!DOCTYPE html>
+            <html lang="ru">
+            <head>
+                <meta charset="UTF-8">
+                <title>Error</title>
+            </head>
+            <body>
+                <center>
+                    <h1>Error</h1>
+                    <h2>Произошла ошибка при обработке запроса</h2>
+                </center>
+            </body>
+            </html>
+
+## AreaCheck [/areaCheck{?x,y,r}]
+
+Проверяет попадание точки в область, сохраняет результат в сессии, возвращает таблицу результатов (table.jsp).
+
++ Parameters
+    + x (number, required) - Координата X точки, возможные значения: -5, -4, -3, -2, -1, 0, 1, 2, 3
+    + y (number, required) - Координата Y точки, значения от -3 до 3
+    + r (number, required) - Радиус области, возможные значения: 1, 1.5, 2, 2.5, 3
+
+### Check Point [GET]
+
+Отправляет запрос на `http://0.0.0.0:4718/web2/areaCheck?x={x}&y={y}&r={r}`. Проверяет, попадает ли точка (x, y) в область с радиусом r. Сохраняет результат в сессии, перенаправляет на table.jsp с таблицей параметров и результатов.
+
++ Request Valid Point
+
++ Response 200 (text/html)
+
+    + Headers
+
+            Location: /web2/table.jsp
+
+    + Body
+
+            <!DOCTYPE html>
+            <html lang="ru">
+            <form class="validation-info">
+                <table id="table">
+                    <thead>
+                    <tr>
+                        <th>X</th>
+                        <th>Y</th>
+                        <th>R</th>
+                        <th>Текущее время</th>
+                        <th>Время работы скрипта</th>
+                        <th>Результат</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <%
+                        @SuppressWarnings("unchecked")
+                        List<Point> results = (List<Point>) session.getAttribute("results");
+
+                        if (results != null && !results.isEmpty()) {
+                            for (int i = results.size() - 1; i >= 0; i--) {
+                                Point point = results.get(i);
+                    %>
+                    <tr>
+                        <td><%= point.getX() %></td>
+                        <td><%= point.getY() %></td>
+                        <td><%= point.getR() %></td>
+                        <td><%= point.getTimestamp()%></td>
+                        <td><%= point.getWorkTime()%> мс</td>
+                        <td style="color: <%= point.isHit() ? "green" : "red" %>">
+                            <%= point.isHit() ? "✓" : "✗" %>
+                        </td>
+                    </tr>
+                    <%
+                            }
+                        }
+                    %>
+                    </tbody>
+                </table>
+                <input type="button" class="home" onclick="window.location.href='index.jsp'" value="Вернуться" />
+            </form>
+            </body>
+
++ Request Invalid Point
+
++ Response 200 (text/html)
+
+    + Headers
+
+            Location: /web2/error.jsp
+
+    + Body
+
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>Error</title>
+            </head>
+            <body>
+            <center>
+                <h1>Error</h1>
+                <h2>Вы вводите невалидные данные</h2>
+            </center>
+            </body>
+            </html>
+
++ Request Missing Params
+
++ Response 200 (text/html)
+
+    + Headers
+
+            Location: /web2/error.jsp
+
+    + Body
+
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>Error</title>
+            </head>
+            <body>
+            <center>
+                <h1>Error</h1>
+                <h2>Вы вводите невалидные данные</h2>
+            </center>
+            </body>
+            </html>
+
++ Request Invalid request
+
++ Response 404 (text/html)
+
+    + Headers
+
+            Location: /web2/error.jsp
+
+    + Body
+
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>Error</title>
+            </head>
+            <body>
+            <center>
+                <h1>Error</h1>
+                <h2>Произошла ошибка при обработке запроса</h2>
+            </center>
+            </body>
+            </html>
+
++ Request Internal error
+
++ Response 500 (text/html)
+
+    + Headers
+
+            Location: /web2/error.jsp
+
+    + Body
+
+            <!DOCTYPE html>
+            <html lang="ru">
+            <head>
+                <meta charset="UTF-8">
+                <title>Error</title>
+            </head>
+            <body>
+                <center>
+                    <h1>Error</h1>
+                    <h2>Произошла ошибка при обработке запроса</h2>
+                </center>
+            </body>
+            </html>
+
+
+
+

@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    height: 100%;
+}
+
+body {
+    background: #ffe7b7;
+    font-family: 'Cormorant Garamond', serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#site-header {
+    height: 120px;
+    width: 100%;
+    background: #485c8b;
+    color: #ffe7b7;
+    text-align: center;
+    font-size: 18px;
+    opacity: 0.9;
+    padding: 15px;
+    margin-bottom: 40px;
+    border-bottom: 10px double #ffe7b7;
+}
+
+#main-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 1%;
+    flex: 1;
+}
+
+.users-choice,
+.graph {
+    border: 7px double #f6983e;
+    width: 570px;
+    min-height: 50px;
+    height: auto;
+    overflow: visible;
+    border-radius: 8px;
+    margin-left: 80px;
+    margin-top: 40px;
+    padding: 1%;
+    text-align: center;
+    font-family: Lora, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    color: #485c8b;
+}
+
+.custom-radio {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+    display: none;
+    position: absolute;
+}
+
+.custom-radio .radio {
+    border: 3px solid #f6983e;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    position: relative;
+    color: #485c8b;
+    margin-top: 8px;
+}
+
+.custom-radio span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 26px;
+    font-family: Lora, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+}
+
+.custom-radio .radio:hover {
+    background: #f8f0f4;
+}
+
+.custom-radio input:checked + .radio {
+    background: #6f8ab7;
+    border: 0;
+    width: 49px;
+    height: 49px;
+    color: #f6983e;
+}
+
+.choice-y {
+    margin-bottom: 25px;
+}
+
+.choice-y input {
+    position: relative;
+    width: 370px;
+    height: 40px;
+    border-radius: 20px;
+    border: 3px solid #f6983e;
+    background: #ffe7b7;
+    font-size: 26px;
+    padding: 0 18px;
+    font-family: Lora, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    color: #485c8b;
+}
+
+.users-choice .helper input {
+    background: #6f8ab7;
+    border: 0;
+    border-radius: 20px;
+    width: 180px;
+    height: 40px;
+    color: #f6983e;
+    font-family: Lora, serif;
+    font-size: 20px;
+    margin: 10px;
+}
+
+.users-choice .helper input:hover {
+    background: #f6983e;
+    color: #6f8ab7;
+}
+
+.graph {
+    margin-bottom: 10px;
+    margin-right: 80px;
+    width: 400px;
+    height: 370px;
+    text-align: center;
+    padding: 2.5%;
+}
+
+.graph p {
+    margin-bottom: 15px;
+}
+
+.graph svg {
+    stroke: #485c8b;
+    fill: #485c8b;
+    font-size: 0.9rem;
+}
+
+.validation-info {
+    margin: 30px;
+    width: 80%;
+    height: auto;
+    font-size: 110%;
+    display: flex;
+    position: relative;
+    justify-content: center;
+}
+#error-message {
+    font-size: 30px;
+    font-weight: bold;
+}
+footer {
+    background: #f6983e;
+    text-align: center;
+    margin-top: auto;
+    padding: 20px;
+}
+footer a {
+    color: #ffe7b7;
+    text-decoration: none;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+footer a:hover {
+    color: #485c8b;
+    text-decoration: underline;
+}

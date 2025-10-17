@@ -1,0 +1,623 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Лабораторная работа 2 по веб-программированию</title><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css"><style>@import url('https://fonts.googleapis.com/css?family=Roboto:400,700|Inconsolata|Raleway:200');.hljs-comment,.hljs-title{color:#8e908c}.hljs-variable,.hljs-attribute,.hljs-tag,.hljs-regexp,.ruby .hljs-constant,.xml .hljs-tag .hljs-title,.xml .hljs-pi,.xml .hljs-doctype,.html .hljs-doctype,.css .hljs-id,.css .hljs-class,.css .hljs-pseudo{color:#c82829}.hljs-number,.hljs-preprocessor,.hljs-pragma,.hljs-built_in,.hljs-literal,.hljs-params,.hljs-constant{color:#f5871f}.ruby .hljs-class .hljs-title,.css .hljs-rules .hljs-attribute{color:#eab700}.hljs-string,.hljs-value,.hljs-inheritance,.hljs-header,.ruby .hljs-symbol,.xml .hljs-cdata{color:#718c00}.css .hljs-hexcolor{color:#3e999f}.hljs-function,.python .hljs-decorator,.python .hljs-title,.ruby .hljs-function .hljs-title,.ruby .hljs-title .hljs-keyword,.perl .hljs-sub,.javascript .hljs-title,.coffeescript .hljs-title{color:#4271ae}.hljs-keyword,.javascript .hljs-function{color:#8959a8}.hljs{display:block;background:white;color:#4d4d4c;padding:.5em}.coffeescript .javascript,.javascript .xml,.tex .hljs-formula,.xml .javascript,.xml .vbscript,.xml .css,.xml .hljs-cdata{opacity:.5}.right .hljs-comment{color:#969896}.right .css .hljs-class,.right .css .hljs-id,.right .css .hljs-pseudo,.right .hljs-attribute,.right .hljs-regexp,.right .hljs-tag,.right .hljs-variable,.right .html .hljs-doctype,.right .ruby .hljs-constant,.right .xml .hljs-doctype,.right .xml .hljs-pi,.right .xml .hljs-tag .hljs-title{color:#c66}.right .hljs-built_in,.right .hljs-constant,.right .hljs-literal,.right .hljs-number,.right .hljs-params,.right .hljs-pragma,.right .hljs-preprocessor{color:#de935f}.right .css .hljs-rule .hljs-attribute,.right .ruby .hljs-class .hljs-title{color:#f0c674}.right .hljs-header,.right .hljs-inheritance,.right .hljs-name,.right .hljs-string,.right .hljs-value,.right .ruby .hljs-symbol,.right .xml .hljs-cdata{color:#b5bd68}.right .css .hljs-hexcolor,.right .hljs-title{color:#8abeb7}.right .coffeescript .hljs-title,.right .hljs-function,.right .javascript .hljs-title,.right .perl .hljs-sub,.right .python .hljs-decorator,.right .python .hljs-title,.right .ruby .hljs-function .hljs-title,.right .ruby .hljs-title .hljs-keyword{color:#81a2be}.right .hljs-keyword,.right .javascript .hljs-function{color:#b294bb}.right .hljs{display:block;overflow-x:auto;background:#1d1f21;color:#c5c8c6;padding:.5em;-webkit-text-size-adjust:none}.right .coffeescript .javascript,.right .javascript .xml,.right .tex .hljs-formula,.right .xml .css,.right .xml .hljs-cdata,.right .xml .javascript,.right .xml .vbscript{opacity:.5}.hljs-comment,.hljs-quote{color:#7e7777}.hljs-attribute,.hljs-link,.hljs-name,.hljs-regexp,.hljs-selector-class,.hljs-selector-id,.hljs-tag,.hljs-template-variable,.hljs-variable{color:#ca4949}.hljs-built_in,.hljs-literal,.hljs-meta,.hljs-number,.hljs-params,.hljs-type{color:#b45a3c}.hljs-bullet,.hljs-string,.hljs-symbol{color:#4b8b8b}.hljs-section,.hljs-title{color:#7272ca}.hljs-keyword,.hljs-selector-tag{color:#8464c4}.hljs-addition,.hljs-deletion{color:#1b1818;display:inline-block;width:100%}.hljs-deletion{background-color:#ca4949}.hljs-addition{background-color:#4b8b8b}.hljs{display:block;overflow-x:auto;background:#1b1818;color:#8a8585;padding:.5em}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.right .hljs-comment,.right .hljs-quote{color:#7e7777}.right .hljs-attribute,.right .hljs-link,.right .hljs-name,.right .hljs-regexp,.right .hljs-selector-class,.right .hljs-selector-id,.right .hljs-tag,.right .hljs-template-variable,.right .hljs-variable{color:#ca4949}.right .hljs-built_in,.right .hljs-literal,.right .hljs-meta,.right .hljs-number,.right .hljs-params,.right .hljs-type{color:#b45a3c}.right .hljs-bullet,.right .hljs-string,.right .hljs-symbol{color:#4b8b8b}.right .hljs-section,.right .hljs-title{color:#7272ca}.right .hljs-keyword,.right .hljs-selector-tag{color:#8464c4}.right .hljs-addition,.right .hljs-deletion{color:#1b1818;display:inline-block;width:100%}.right .hljs-deletion{background-color:#ca4949}.right .hljs-addition{background-color:#4b8b8b}.right .hljs{display:block;overflow-x:auto;background:#1b1818;color:#8a8585;padding:.5em}.right .hljs-emphasis{font-style:italic}.right .hljs-strong{font-weight:700}body{color:#888;background:#060606;font:400 14px / 1.42 'Roboto',Helvetica,sans-serif}header{border-bottom:1px solid #3c3c3c;margin-bottom:12px}h1,h2,h3,h4,h5{color:white;margin:12px 0}h1 .permalink,h2 .permalink,h3 .permalink,h4 .permalink,h5 .permalink{margin-left:0;opacity:0;transition:opacity .25s ease}h1:hover .permalink,h2:hover .permalink,h3:hover .permalink,h4:hover .permalink,h5:hover .permalink{opacity:1}.triple h1 .permalink,.triple h2 .permalink,.triple h3 .permalink,.triple h4 .permalink,.triple h5 .permalink{opacity:.15}.triple h1:hover .permalink,.triple h2:hover .permalink,.triple h3:hover .permalink,.triple h4:hover .permalink,.triple h5:hover .permalink{opacity:.15}h1{font:200 36px 'Raleway',Helvetica,sans-serif;font-size:36px}h2{font:200 36px 'Raleway',Helvetica,sans-serif;font-size:30px}h3{font-size:100%;text-transform:uppercase}h5{font-size:100%;font-weight:normal}p{margin:0 0 10px}p.choices{line-height:1.6}a{color:#2a9fd6;text-decoration:none}li p{margin:0}hr.split{border:0;height:1px;width:100%;padding-left:6px;margin:12px auto;background-image:linear-gradient(to right, rgba(136,136,136,0) 20%, rgba(136,136,136,0.2) 51.4%, rgba(136,136,136,0.2) 51.4%, rgba(136,136,136,0) 80%)}dl dt{float:left;width:130px;clear:left;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}dl dd{margin-left:150px}blockquote{color:rgba(136,136,136,0.5);font-size:15.5px;padding:10px 20px;margin:12px 0;border-left:5px solid #282828}blockquote p:last-child{margin-bottom:0}pre{background-color:#1b1b1b;padding:12px;border:1px solid #282828;border-radius:6px;overflow:auto}pre code{color:#888;background-color:transparent;padding:0;border:none}code{color:#ddd;background-color:#444;font:'Inconsolata',monospace;padding:1px 4px;border:1px solid #282828;border-radius:3px}ul,ol{padding-left:2em}table{border-collapse:collapse;border-spacing:0;margin-bottom:12px}table tr:nth-child(2n){background-color:#010101}table th,table td{padding:6px 12px;border:1px solid #000}.text-muted{opacity:.5}.note,.warning{padding:.3em 1em;margin:1em 0;border-radius:2px;font-size:90%}.note h1,.warning h1,.note h2,.warning h2,.note h3,.warning h3,.note h4,.warning h4,.note h5,.warning h5,.note h6,.warning h6{font-family:200 36px 'Raleway',Helvetica,sans-serif;font-size:135%;font-weight:500}.note p,.warning p{margin:.5em 0}.note{color:#888;background-color:#191e10;border-left:4px solid #77b300}.note h1,.note h2,.note h3,.note h4,.note h5,.note h6{color:#77b300}.warning{color:#888;background-color:#1b1010;border-left:4px solid #900}.warning h1,.warning h2,.warning h3,.warning h4,.warning h5,.warning h6{color:#900}header{margin-top:24px}nav{position:fixed;top:24px;bottom:0;overflow-y:auto}nav .resource-group{padding:0}nav .resource-group .heading{position:relative}nav .resource-group .heading .chevron{position:absolute;top:12px;right:12px;opacity:.5}nav .resource-group .heading a{display:block;color:#888;opacity:.7;border-left:2px solid transparent;margin:0}nav .resource-group .heading a:hover{text-decoration:none;background-color:bad-color;border-left:2px solid #888}nav ul{list-style-type:none;padding-left:0}nav ul a{display:block;font-size:13px;color:rgba(136,136,136,0.7);padding:8px 12px;border-top:1px solid #2a2a2a;border-left:2px solid transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav ul a:hover{text-decoration:none;background-color:bad-color;border-left:2px solid #888}nav ul>li{margin:0}nav ul>li:first-child{margin-top:-12px}nav ul>li:last-child{margin-bottom:-12px}nav ul ul a{padding-left:24px}nav ul ul li{margin:0}nav ul ul li:first-child{margin-top:0}nav ul ul li:last-child{margin-bottom:0}nav>div>div>ul>li:first-child>a{border-top:none}.preload *{transition:none !important}.pull-left{float:left}.pull-right{float:right}.badge{display:inline-block;float:right;min-width:10px;min-height:14px;padding:3px 7px;font-size:12px;color:#fff;background-color:#3c3c3c;border-radius:10px;margin:-2px 0}.badge.get{color:white;background-color:#9933cc}.badge.head{color:white;background-color:#9933cc}.badge.options{color:white;background-color:#9933cc}.badge.put{color:white;background-color:#ff8800}.badge.patch{color:white;background-color:#ff8800}.badge.post{color:white;background-color:#77b300}.badge.delete{color:white;background-color:#cc0000}.collapse-button{float:right}.collapse-button .close{display:none;color:#2a9fd6;cursor:pointer}.collapse-button .open{color:#2a9fd6;cursor:pointer}.collapse-button.show .close{display:inline}.collapse-button.show .open{display:none}.collapse-content{max-height:0;overflow:hidden;transition:max-height .3s ease-in-out}nav{width:220px}.container{max-width:940px;margin-left:auto;margin-right:auto}.container .row .content{margin-left:244px;width:696px}.container .row:after{content:'';display:block;clear:both}.container-fluid nav{width:22%}.container-fluid .row .content{margin-left:24%}.container-fluid.triple nav{width:16.5%;padding-right:1px}.container-fluid.triple .row .content{position:relative;margin-left:16.5%;padding-left:24px}.middle:before,.middle:after{content:'';display:table}.middle:after{clear:both}.middle{box-sizing:border-box;width:51.5%;padding-right:12px}.right{box-sizing:border-box;float:right;width:48.5%;padding-left:12px}.right a{color:#2a9fd6}.right h1,.right h2,.right h3,.right h4,.right h5,.right p,.right div{color:#888}.right pre{background-color:#222;border:1px solid #222}.right pre code{color:#888}.right .description{margin-top:12px}.triple .resource-heading{font-size:125%}.definition{margin-top:12px;margin-bottom:12px}.definition .method{font-weight:bold}.definition .method.get{color:#8a2eb8}.definition .method.head{color:#8a2eb8}.definition .method.options{color:#8a2eb8}.definition .method.post{color:#89b82e}.definition .method.put{color:#b8772e}.definition .method.patch{color:#b8772e}.definition .method.delete{color:#b82e2e}.definition .uri{word-break:break-all;word-wrap:break-word}.definition .hostname{opacity:.5}.example-names{background-color:#eee;padding:12px;border-radius:6px}.example-names .tab-button{cursor:pointer;color:#888;border:1px solid #ddd;padding:6px;margin-left:12px}.example-names .tab-button.active{background-color:#c8c8c8}.right .example-names{background-color:#101010}.right .example-names .tab-button{color:#888;border:1px solid #060606;border-radius:6px}.right .example-names .tab-button.active{background-color:#2a2a2a}#nav-background{position:fixed;left:0;top:0;bottom:0;width:16.5%;padding-right:14.4px;background-color:#060606;border-right:1px solid #060606;z-index:-1}#right-panel-background{position:absolute;right:-12px;top:-12px;bottom:-12px;width:48.6%;background-color:#1a1a1a;z-index:-1}@media (max-width:1200px){nav{width:198px}.container{max-width:840px}.container .row .content{margin-left:224px;width:606px}}@media (max-width:992px){nav{width:169.4px}.container{max-width:720px}.container .row .content{margin-left:194px;width:526px}}@media (max-width:768px){nav{display:none}.container{width:95%;max-width:none}.container .row .content,.container-fluid .row .content,.container-fluid.triple .row .content{margin-left:auto;margin-right:auto;width:95%}#nav-background{display:none}#right-panel-background{width:48.6%}}.back-to-top{position:fixed;z-index:1;bottom:0;right:24px;padding:4px 8px;color:rgba(136,136,136,0.5);background-color:#3c3c3c;text-decoration:none !important;border-top:1px solid #2a2a2a;border-left:1px solid #2a2a2a;border-right:1px solid #2a2a2a;border-top-left-radius:3px;border-top-right-radius:3px}.resource-group{padding:12px;margin-bottom:12px;background-color:#222;border:1px solid #2a2a2a;border-radius:6px}.resource-group h2.group-heading,.resource-group .heading a{padding:12px;margin:-12px -12px 12px -12px;background-color:#3c3c3c;border-bottom:1px solid #2a2a2a;border-top-left-radius:6px;border-top-right-radius:6px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.triple .content .resource-group{padding:0;border:none}.triple .content .resource-group h2.group-heading,.triple .content .resource-group .heading a{margin:0 0 12px 0;border:1px solid #2a2a2a}nav .resource-group .heading a{padding:12px;margin-bottom:0}nav .resource-group .collapse-content{padding:0}.action{margin-bottom:12px;padding:12px 12px 0 12px;overflow:hidden;border:1px solid transparent;border-radius:6px}.action h4.action-heading{padding:6px 12px;margin:-12px -12px 12px -12px;border-bottom:1px solid transparent;border-top-left-radius:6px;border-top-right-radius:6px;overflow:hidden}.action h4.action-heading .name{float:right;font-weight:normal;padding:6px 0}.action h4.action-heading .method{padding:6px 12px;margin-right:12px;border-radius:3px;display:inline-block}.action h4.action-heading .method.get{color:#fff;background-color:#5c1f7a}.action h4.action-heading .method.head{color:#fff;background-color:#5c1f7a}.action h4.action-heading .method.options{color:#fff;background-color:#5c1f7a}.action h4.action-heading .method.put{color:#fff;background-color:#995200}.action h4.action-heading .method.patch{color:#fff;background-color:#995200}.action h4.action-heading .method.post{color:#fff;background-color:#334d00}.action h4.action-heading .method.delete{color:#fff;background-color:#600}.action h4.action-heading code{color:#ddd;background-color:#2b2b2b;border-color:transparent;font-weight:normal;word-break:break-all;display:inline-block;margin-top:2px}.action dl.inner{padding-bottom:2px}.action .title{border-bottom:1px solid #222;margin:0 -12px -1px -12px;padding:12px}.action.get{border-color:#7a29a3}.action.get h4.action-heading{color:#5c1f7a;background:#9933cc;border-bottom-color:#7a29a3}.action.head{border-color:#7a29a3}.action.head h4.action-heading{color:#5c1f7a;background:#9933cc;border-bottom-color:#7a29a3}.action.options{border-color:#7a29a3}.action.options h4.action-heading{color:#5c1f7a;background:#9933cc;border-bottom-color:#7a29a3}.action.post{border-color:#558000}.action.post h4.action-heading{color:#334d00;background:#77b300;border-bottom-color:#558000}.action.put{border-color:#cc6d00}.action.put h4.action-heading{color:#995200;background:#ff8800;border-bottom-color:#cc6d00}.action.patch{border-color:#cc6d00}.action.patch h4.action-heading{color:#995200;background:#ff8800;border-bottom-color:#cc6d00}.action.delete{border-color:#900}.action.delete h4.action-heading{color:#600;background:#cc0000;border-bottom-color:#900}</style></head><body class="preload"><a href="#top" class="text-muted back-to-top"><i class="fa fa-toggle-up"></i>&nbsp;Back to top</a><div class="container"><div class="row"><nav><div class="resource-group"><div class="heading"><div class="chevron"><i class="open fa fa-angle-down"></i></div><a href="#начало-работы">Начало работы</a></div><div class="collapse-content"><ul><li><a href="#header-требования">Требования</a></li><li><a href="#header-настройка">Настройка</a></li><li><a href="#header-аутентификация">Аутентификация</a></li><li><a href="#header-базовый-url">Базовый URL</a></li><li><a href="#header-примеры-использования">Примеры использования</a></li><li><a href="#header-пример-на-javascript">Пример на JavaScript</a></li></ul></div></div><div class="resource-group"><div class="heading"><div class="chevron"><i class="open fa fa-angle-down"></i></div><a href="#параметры">Параметры</a></div><div class="collapse-content"><ul><li><a href="#header-параметры-с-которыми-работает-программа(принадлежат-классу-point)">Параметры с которыми работает программа(принадлежат классу Point)</a></li></ul></div></div><div class="resource-group"><div class="heading"><div class="chevron"><i class="open fa fa-angle-down"></i></div><a href="#условия-проверки">Условия проверки</a></div><div class="collapse-content"><ul><li><a href="#header-алгоритм-проверки-попадания">Алгоритм проверки попадания</a></li><li><a href="#header-прямоугольная-область">Прямоугольная область</a></li><li><a href="#header-треугольная-область">Треугольная область</a></li><li><a href="#header-круговая-область">Круговая область</a></li></ul></div></div><div class="resource-group"><div class="heading"><div class="chevron"><i class="open fa fa-angle-down"></i></div><a href="#http-сессии">HTTP-сессии</a></div><div class="collapse-content"><ul><li><a href="#header-хранение-результатов">Хранение результатов</a></li><li><a href="#header-сессия-пользователя">Сессия пользователя</a></li></ul></div></div><div class="resource-group"><div class="heading"><div class="chevron"><i class="open fa fa-angle-down"></i></div><a href="#эндпоинты">Эндпоинты</a></div><div class="collapse-content"><ul><li><a href="#эндпоинты-controller-get"><span class="badge get"><i class="fa fa-arrow-down"></i></span>Get Form</a></li><li><a href="#эндпоинты-areacheck-get"><span class="badge get"><i class="fa fa-arrow-down"></i></span>Check Point</a></li></ul></div></div><p style="text-align: center; word-wrap: break-word;"><a href="http://0.0.0.0:4718/web2">http://0.0.0.0:4718/web2</a></p></nav><div class="content"><header><h1 id="top">Лабораторная работа 2 по веб-программированию</h1></header><p>API для проверки попадания точки в область на координатной плоскости. Построено на сервлетах и JSP по шаблону MVC.</p>
+<section id="начало-работы" class="resource-group"><h2 class="group-heading">Начало работы <a href="#начало-работы" class="permalink">&para;</a></h2><h3 id="header-требования">Требования <a class="permalink" href="#header-требования" aria-hidden="true">¶</a></h3>
+<ul>
+<li>
+<p>Java 8 или выше</p>
+</li>
+<li>
+<p>Сервер приложений WildFly</p>
+</li>
+<li>
+<p>Современный веб-браузер</p>
+</li>
+</ul>
+<h3 id="header-настройка">Настройка <a class="permalink" href="#header-настройка" aria-hidden="true">¶</a></h3>
+<ol>
+<li>
+<p>Разверните приложение на сервере WildFly.</p>
+</li>
+<li>
+<p>Убедитесь, что порты настроены согласно portbase (по умолчанию 4718).</p>
+</li>
+<li>
+<p>Доступ к HTTP listener должен быть открыт для всех IP.</p>
+</li>
+</ol>
+<h3 id="header-аутентификация">Аутентификация <a class="permalink" href="#header-аутентификация" aria-hidden="true">¶</a></h3>
+<p><strong>Не требуется</strong>. API открыт для всех запросов без аутентификации.</p>
+<h3 id="header-базовый-url">Базовый URL <a class="permalink" href="#header-базовый-url" aria-hidden="true">¶</a></h3>
+<p>Все endpoint-ы доступны по базовому URL: <code>http://0.0.0.0:4718/web2</code></p>
+<h3 id="header-примеры-использования">Примеры использования <a class="permalink" href="#header-примеры-использования" aria-hidden="true">¶</a></h3>
+<p>Поскольку аутентификация не требуется, запросы отправляются напрямую:</p>
+<h4 id="header-пример-на-javascript">Пример на JavaScript <a class="permalink" href="#header-пример-на-javascript" aria-hidden="true">¶</a></h4>
+<pre><code class="language-javascript"><span class="hljs-comment">// Прямой GET-запрос без заголовков аутентификации</span>
+fetch(<span class="hljs-string">'http://0.0.0.0:4718/web2/controller?x=1&amp;y=2&amp;r=3'</span>)
+  .then(response =&gt; response.text())
+  .then(html =&gt; <span class="hljs-built_in">console</span>.log(html));</code></pre>
+</section><section id="параметры" class="resource-group"><h2 class="group-heading">Параметры <a href="#параметры" class="permalink">&para;</a></h2><h3 id="header-параметры-с-которыми-работает-программа(принадлежат-классу-point)">Параметры с которыми работает программа(принадлежат классу Point) <a class="permalink" href="#header-параметры-с-которыми-работает-программа(принадлежат-классу-point)" aria-hidden="true">¶</a></h3>
+<ul>
+<li>
+<p><code>x</code>: -3 (double) - Координата X (-5, -4, -3, -2, -1, 0, 1, 2, 3)</p>
+</li>
+<li>
+<p><code>y</code>: 2.5 (double) - Координата Y (-3 ≤ y ≤ 3)</p>
+</li>
+<li>
+<p><code>r</code>: 2 (double) - Радиус (1.0, 1.5, 2.0, 2.5, 3.0)</p>
+</li>
+<li>
+<p><code>hit</code>: true (boolean) - Результат проверки попадания</p>
+</li>
+<li>
+<p><code>timestamp</code>: “2024-01-15 14:30:25” (string) - Время проверки</p>
+</li>
+<li>
+<p><code>executionTime</code>: 12.5 (double) - Время выполнения в мс</p>
+</li>
+</ul>
+</section><section id="условия-проверки" class="resource-group"><h2 class="group-heading">Условия проверки <a href="#условия-проверки" class="permalink">&para;</a></h2><h3 id="header-алгоритм-проверки-попадания">Алгоритм проверки попадания <a class="permalink" href="#header-алгоритм-проверки-попадания" aria-hidden="true">¶</a></h3>
+<h4 id="header-прямоугольная-область">Прямоугольная область <a class="permalink" href="#header-прямоугольная-область" aria-hidden="true">¶</a></h4>
+<ul>
+<li>
+<p>Условие: <code>x ≥ 0 и y ≤ 0 и x ≤ r и y ≥ -r</code></p>
+</li>
+<li>
+<p>Описание: Прямоугольник в четвертой четверти</p>
+</li>
+</ul>
+<h4 id="header-треугольная-область">Треугольная область <a class="permalink" href="#header-треугольная-область" aria-hidden="true">¶</a></h4>
+<ul>
+<li>
+<p>Условие: <code>x ≤ 0 и y ≤ 0 и x ≥ -r и y ≥ -r и y ≥ -x - r</code></p>
+</li>
+<li>
+<p>Описание: Треугольник в третьей четверти</p>
+</li>
+</ul>
+<h4 id="header-круговая-область">Круговая область <a class="permalink" href="#header-круговая-область" aria-hidden="true">¶</a></h4>
+<ul>
+<li>
+<p>Условие: <code>x ≤ 0 и y ≥ 0 и x² + y² ≤ (r/2)²</code></p>
+</li>
+<li>
+<p>Описание: Четверть круга во второй четверти</p>
+</li>
+</ul>
+</section><section id="http-сессии" class="resource-group"><h2 class="group-heading">HTTP-сессии <a href="#http-сессии" class="permalink">&para;</a></h2><h3 id="header-хранение-результатов">Хранение результатов <a class="permalink" href="#header-хранение-результатов" aria-hidden="true">¶</a></h3>
+<h4 id="header-сессия-пользователя">Сессия пользователя <a class="permalink" href="#header-сессия-пользователя" aria-hidden="true">¶</a></h4>
+<ul>
+<li>
+<p>Атрибут: <code>results</code> (array[Point]) - История всех проверок</p>
+</li>
+<li>
+<p>Атрибут: <code>lastPoint</code> (Point) - Последняя проверенная точка</p>
+</li>
+</ul>
+</section><section id="эндпоинты" class="resource-group"><h2 class="group-heading">Эндпоинты <a href="#эндпоинты" class="permalink">&para;</a></h2><div id="эндпоинты-controller" class="resource"><h3 class="resource-heading">Controller <a href="#эндпоинты-controller" class="permalink">&nbsp;&para;</a></h3><p>Единая точка входа. Без параметров возвращает JSP-форму (index.jsp). С параметрами x, y, r перенаправляет на /areaCheck.</p>
+<div id="эндпоинты-controller-get" class="action get"><h4 class="action-heading"><div class="name">Get Form</div><a href="#эндпоинты-controller-get" class="method get">GET</a><code class="uri">/controller{?x,y,r}</code></h4><p><code>http://0.0.0.0:4718/web2/controller</code>.</p>
+<h4>Example URI</h4><div class="definition"><span class="method get">GET</span>&nbsp;<span class="uri"><span class="hostname">http://0.0.0.0:4718/web2</span>/controller?<span class="hljs-attribute">x=</span><span class="hljs-literal"></span>&<span class="hljs-attribute">y=</span><span class="hljs-literal"></span>&<span class="hljs-attribute">r=</span><span class="hljs-literal"></span></span></div><div class="title"><strong>URI Parameters</strong><div class="collapse-button show"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><dl class="inner"><dt>x</dt><dd><code>number</code>&nbsp;<span>(optional)</span>&nbsp;<p>Координата X точки, возможные значения: -5, -4, -3, -2, -1, 0, 1, 2, 3</p>
+</dd><dt>y</dt><dd><code>number</code>&nbsp;<span>(optional)</span>&nbsp;<p>Координата Y точки, значения от -3 до 3</p>
+</dd><dt>r</dt><dd><code>number</code>&nbsp;<span>(optional)</span>&nbsp;<p>Радиус области, возможные значения: 1, 1.5, 2, 2.5, 3</p>
+</dd></dl></div><div class="title"><strong>Response&nbsp;&nbsp;<code>200</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/index.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code><span class="hljs-tag">&lt;<span class="hljs-title">html</span> <span class="hljs-attribute">lang</span>=<span class="hljs-value">"ru"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">main</span> <span class="hljs-attribute">id</span>=<span class="hljs-value">"main-content"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-title">form</span> <span class="hljs-attribute">action</span>=<span class="hljs-value">"controller"</span> <span class="hljs-attribute">method</span>=<span class="hljs-value">"GET"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"users-choice"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-title">label</span>&gt;</span>Выберите X<span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"choice-x"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"-5"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>-5<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"-4"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>-4<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"-3"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>-3<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"-2"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>-2<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"-1"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>-1<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"0"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"1"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"2"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"x"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"3"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>3<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">br</span> /&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">br</span> /&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+
+          <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"choice-y"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span>&gt;</span>Введите Y<span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span>
+                      <span class="hljs-attribute">type</span>=<span class="hljs-value">"text"</span>
+                      <span class="hljs-attribute">placeholder</span>=<span class="hljs-value">"Введите значение от -3 до 3"</span>
+                      <span class="hljs-attribute">name</span>=<span class="hljs-value">"y"</span>
+              /&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">span</span> <span class="hljs-attribute">id</span>=<span class="hljs-value">"errorMessage"</span> <span class="hljs-attribute">style</span>=<span class="hljs-value">"color: red"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+
+          <span class="hljs-tag">&lt;<span class="hljs-title">label</span>&gt;</span>Выберите R<span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"choice-r"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"r"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"1"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"r"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"1.5"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>1.5<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"r"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"2"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"r"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"2.5"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>2.5<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">label</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"custom-radio"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"radio"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">"r"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"3"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"radio"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-title">span</span>&gt;</span>3<span class="hljs-tag">&lt;/<span class="hljs-title">span</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">label</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"helper"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"submit"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"Отправить"</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"btn"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"reset"</span> <span class="hljs-attribute">name</span>=<span class="hljs-value">""</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"Очистить"</span> /&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">br</span> /&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">br</span> /&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-title">form</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-title">form</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"graph"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-title">p</span>&gt;</span>Координатная плоскость:<span class="hljs-tag">&lt;/<span class="hljs-title">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-title">svg</span> <span class="hljs-attribute">id</span>=<span class="hljs-value">"area-graph"</span> <span class="hljs-attribute">width</span>=<span class="hljs-value">"300px"</span> <span class="hljs-attribute">height</span>=<span class="hljs-value">"350px"</span> <span class="hljs-attribute">style</span>=<span class="hljs-value">"cursor: pointer"</span>&gt;</span>
+            <span class="hljs-comment">&lt;!-- Оси --&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"0"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"300"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"150"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"150"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"150"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"150"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"0"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"300"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"285"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"135"</span>&gt;</span>X<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"160"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"15"</span>&gt;</span>Y<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">polygon</span> <span class="hljs-attribute">points</span>=<span class="hljs-value">"150,0 145,15 155,15"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">polygon</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">polygon</span> <span class="hljs-attribute">points</span>=<span class="hljs-value">"300,150 285,145 285,155"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">polygon</span>&gt;</span>
+            <span class="hljs-comment">&lt;!-- Фигуры --&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">polygon</span>
+                    <span class="hljs-attribute">points</span>=<span class="hljs-value">"150,150 250,150 250,250 150,250"</span>
+                    <span class="hljs-attribute">fill</span>=<span class="hljs-value">"#6f8ab7"</span>
+            &gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">polygon</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">path</span>
+                    <span class="hljs-attribute">d</span>=<span class="hljs-value">"M 150 150 L 100 150 C 100 120 120 100 150 100 Z"</span>
+                    <span class="hljs-attribute">fill</span>=<span class="hljs-value">"#6f8ab7"</span>
+            &gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">path</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">polygon</span> <span class="hljs-attribute">points</span>=<span class="hljs-value">"150,150 50,150 150,250"</span> <span class="hljs-attribute">fill</span>=<span class="hljs-value">"#6f8ab7"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">polygon</span>&gt;</span>
+            <span class="hljs-comment">&lt;!-- Палочки --&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"50"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"50"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"157"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"100"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"100"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"157"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"200"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"200"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"157"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"250"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"250"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"157"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"157"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"50"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"50"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"157"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"100"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"100"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"157"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"200"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"200"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">line</span> <span class="hljs-attribute">x1</span>=<span class="hljs-value">"143"</span> <span class="hljs-attribute">x2</span>=<span class="hljs-value">"157"</span> <span class="hljs-attribute">y1</span>=<span class="hljs-value">"250"</span> <span class="hljs-attribute">y2</span>=<span class="hljs-value">"250"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">line</span>&gt;</span>
+            <span class="hljs-comment">&lt;!-- Значения R на оси X --&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"40"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"138"</span>&gt;</span>-R<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"85"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"138"</span>&gt;</span>-R/2<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"190"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"138"</span>&gt;</span>R/2<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"245"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"138"</span>&gt;</span>R<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-comment">&lt;!-- Значения R на оси Y --&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"162"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"54"</span>&gt;</span>R<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"162"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"104"</span>&gt;</span>R/2<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"162"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"204"</span>&gt;</span>-R/2<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">text</span> <span class="hljs-attribute">x</span>=<span class="hljs-value">"162"</span> <span class="hljs-attribute">y</span>=<span class="hljs-value">"254"</span>&gt;</span>-R<span class="hljs-tag">&lt;/<span class="hljs-title">text</span>&gt;</span>
+            <span class="hljs-comment">&lt;!-- Точка --&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">circle</span>
+                    <span class="hljs-attribute">id</span>=<span class="hljs-value">"dot"</span>
+                    <span class="hljs-attribute">cx</span>=<span class="hljs-value">"150"</span>
+                    <span class="hljs-attribute">cy</span>=<span class="hljs-value">"150"</span>
+                    <span class="hljs-attribute">r</span>=<span class="hljs-value">"5"</span>
+                    <span class="hljs-attribute">fill</span>=<span class="hljs-value">"#red"</span>
+                    <span class="hljs-attribute">style</span>=<span class="hljs-value">"display: none"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">circle</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-title">svg</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-title">form</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-title">div</span> <span class="hljs-attribute">id</span>=<span class="hljs-value">"error-message"</span> <span class="hljs-attribute">style</span>=<span class="hljs-value">"display: none; color: red;"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-title">script</span>&gt;</span><span class="javascript">
+        <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">showError</span>(<span class="hljs-params">message</span>) </span>{
+          <span class="hljs-keyword">const</span> errorDiv = <span class="hljs-built_in">document</span>.getElementById(<span class="hljs-string">'error-message'</span>);
+          <span class="hljs-keyword">if</span> (errorDiv) {
+            errorDiv.innerHTML = message;
+            errorDiv.style.display = <span class="hljs-string">'block'</span>;
+
+            setTimeout(() =&gt; {
+              errorDiv.style.display = <span class="hljs-string">'none'</span>;
+            }, <span class="hljs-number">5000</span>);
+          }
+        }
+      </span><span class="hljs-tag">&lt;/<span class="hljs-title">script</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-title">script</span> <span class="hljs-attribute">src</span>=<span class="hljs-value">"index.js"</span>&gt;</span><span class="undefined"></span><span class="hljs-tag">&lt;/<span class="hljs-title">script</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-title">main</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Response&nbsp;&nbsp;<code>302</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/areaCheck?x={x}&amp;y={y}&amp;r={r}</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code>(Перенаправление на сервелет занимающийся проверкой попадания)</code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Request&nbsp;&nbsp;<code>Invalid request</code></strong></div><div class="title"><strong>Response&nbsp;&nbsp;<code>404</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/error.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code><span class="hljs-doctype">&lt;!DOCTYPE html&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">html</span> <span class="hljs-attribute">lang</span>=<span class="hljs-value">"ru"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">meta</span> <span class="hljs-attribute">charset</span>=<span class="hljs-value">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">title</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">center</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">h1</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">h2</span>&gt;</span>Страница не найдена<span class="hljs-tag">&lt;/<span class="hljs-title">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-title">center</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Request&nbsp;&nbsp;<code>Internal error</code></strong></div><div class="title"><strong>Response&nbsp;&nbsp;<code>500</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/error.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code><span class="hljs-doctype">&lt;!DOCTYPE html&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">html</span> <span class="hljs-attribute">lang</span>=<span class="hljs-value">"ru"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">meta</span> <span class="hljs-attribute">charset</span>=<span class="hljs-value">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">title</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">center</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">h1</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">h2</span>&gt;</span>Произошла ошибка при обработке запроса<span class="hljs-tag">&lt;/<span class="hljs-title">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-title">center</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre><div style="height: 1px;"></div></div></div></div></div><div id="эндпоинты-areacheck" class="resource"><h3 class="resource-heading">AreaCheck <a href="#эндпоинты-areacheck" class="permalink">&nbsp;&para;</a></h3><p>Проверяет попадание точки в область, сохраняет результат в сессии, возвращает таблицу результатов (table.jsp).</p>
+<div id="эндпоинты-areacheck-get" class="action get"><h4 class="action-heading"><div class="name">Check Point</div><a href="#эндпоинты-areacheck-get" class="method get">GET</a><code class="uri">/areaCheck{?x,y,r}</code></h4><p>Отправляет запрос на <code>http://0.0.0.0:4718/web2/areaCheck?x={x}&amp;y={y}&amp;r={r}</code>. Проверяет, попадает ли точка (x, y) в область с радиусом r. Сохраняет результат в сессии, перенаправляет на table.jsp с таблицей параметров и результатов.</p>
+<h4>Example URI</h4><div class="definition"><span class="method get">GET</span>&nbsp;<span class="uri"><span class="hostname">http://0.0.0.0:4718/web2</span>/areaCheck?<span class="hljs-attribute">x=</span><span class="hljs-literal"></span>&<span class="hljs-attribute">y=</span><span class="hljs-literal"></span>&<span class="hljs-attribute">r=</span><span class="hljs-literal"></span></span></div><div class="title"><strong>URI Parameters</strong><div class="collapse-button show"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><dl class="inner"><dt>x</dt><dd><code>number</code>&nbsp;<span class="required">(required)</span>&nbsp;<p>Координата X точки, возможные значения: -5, -4, -3, -2, -1, 0, 1, 2, 3</p>
+</dd><dt>y</dt><dd><code>number</code>&nbsp;<span class="required">(required)</span>&nbsp;<p>Координата Y точки, значения от -3 до 3</p>
+</dd><dt>r</dt><dd><code>number</code>&nbsp;<span class="required">(required)</span>&nbsp;<p>Радиус области, возможные значения: 1, 1.5, 2, 2.5, 3</p>
+</dd></dl></div><div class="title"><strong>Request&nbsp;&nbsp;<code>Valid Point</code></strong></div><div class="title"><strong>Response&nbsp;&nbsp;<code>200</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/table.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code>&lt;!DOCTYPE html&gt;
+<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-title">html</span> <span class="hljs-attribute">lang</span>=<span class="hljs-value">"ru"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">form</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"validation-info"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">table</span> <span class="hljs-attribute">id</span>=<span class="hljs-value">"table"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">thead</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">tr</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">th</span>&gt;</span>X<span class="hljs-tag">&lt;/<span class="hljs-title">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">th</span>&gt;</span>Y<span class="hljs-tag">&lt;/<span class="hljs-title">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">th</span>&gt;</span>R<span class="hljs-tag">&lt;/<span class="hljs-title">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">th</span>&gt;</span>Текущее время<span class="hljs-tag">&lt;/<span class="hljs-title">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">th</span>&gt;</span>Время работы скрипта<span class="hljs-tag">&lt;/<span class="hljs-title">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">th</span>&gt;</span>Результат<span class="hljs-tag">&lt;/<span class="hljs-title">th</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-title">tr</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-title">thead</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">tbody</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">%</span>
+            @<span class="hljs-attribute">SuppressWarnings</span>("<span class="hljs-attribute">unchecked</span>")
+            <span class="hljs-attribute">List</span>&lt;<span class="hljs-attribute">Point</span>&gt;</span> results = (List<span class="hljs-tag">&lt;<span class="hljs-title">Point</span>&gt;</span>)</span> session.getAttribute(<span class="hljs-string">"results"</span>);
+
+            <span class="hljs-keyword">if</span> (results != <span class="hljs-literal">null</span> &amp;&amp; !results.isEmpty()) {
+                <span class="hljs-keyword">for</span> (int i = results.size() - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) {
+                    Point point = results.get(i);
+        %&gt;
+        <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-title">tr</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">%=</span> <span class="hljs-attribute">point.getX</span>() %&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">%=</span> <span class="hljs-attribute">point.getY</span>() %&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">%=</span> <span class="hljs-attribute">point.getR</span>() %&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">%=</span> <span class="hljs-attribute">point.getTimestamp</span>()%&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-title">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-title">%=</span> <span class="hljs-attribute">point.getWorkTime</span>()%&gt;</span> мс<span class="hljs-tag">&lt;/<span class="hljs-title">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-title">td</span> <span class="hljs-attribute">style</span>=<span class="hljs-value">"color: &lt;%= point.isHit() ? "</span><span class="hljs-value">green"</span> <span class="hljs-attribute">:</span> "<span class="hljs-attribute">red</span>" %&gt;</span>"&gt;
+                <span class="hljs-tag">&lt;<span class="hljs-title">%=</span> <span class="hljs-attribute">point.isHit</span>() ? "✓" <span class="hljs-attribute">:</span> "✗" %&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-title">td</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-title">tr</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">%</span>
+                }
+            }
+        %&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-title">tbody</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-title">table</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">input</span> <span class="hljs-attribute">type</span>=<span class="hljs-value">"button"</span> <span class="hljs-attribute">class</span>=<span class="hljs-value">"home"</span> <span class="hljs-attribute">onclick</span>=<span class="hljs-value">"window.location.href='index.jsp'"</span> <span class="hljs-attribute">value</span>=<span class="hljs-value">"Вернуться"</span> /&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">form</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+</span></code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Request&nbsp;&nbsp;<code>Invalid Point</code></strong></div><div class="title"><strong>Response&nbsp;&nbsp;<code>200</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/error.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code><span class="hljs-tag">&lt;<span class="hljs-title">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">meta</span> <span class="hljs-attribute">charset</span>=<span class="hljs-value">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">title</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">center</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">h1</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">h2</span>&gt;</span>Вы вводите невалидные данные<span class="hljs-tag">&lt;/<span class="hljs-title">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">center</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Request&nbsp;&nbsp;<code>Missing Params</code></strong></div><div class="title"><strong>Response&nbsp;&nbsp;<code>200</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/error.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code><span class="hljs-tag">&lt;<span class="hljs-title">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">meta</span> <span class="hljs-attribute">charset</span>=<span class="hljs-value">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">title</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">center</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">h1</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">h2</span>&gt;</span>Вы вводите невалидные данные<span class="hljs-tag">&lt;/<span class="hljs-title">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">center</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Request&nbsp;&nbsp;<code>Invalid request</code></strong></div><div class="title"><strong>Response&nbsp;&nbsp;<code>404</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/error.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code><span class="hljs-tag">&lt;<span class="hljs-title">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">meta</span> <span class="hljs-attribute">charset</span>=<span class="hljs-value">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">title</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">center</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">h1</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">h2</span>&gt;</span>Произошла ошибка при обработке запроса<span class="hljs-tag">&lt;/<span class="hljs-title">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">center</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre><div style="height: 1px;"></div></div></div><div class="title"><strong>Request&nbsp;&nbsp;<code>Internal error</code></strong></div><div class="title"><strong>Response&nbsp;&nbsp;<code>500</code></strong><div class="collapse-button"><span class="close">Hide</span><span class="open">Show</span></div></div><div class="collapse-content"><div class="inner"><h5>Headers</h5><pre><code><span class="hljs-attribute">Content-Type</span>: <span class="hljs-string">text/html</span><br><span class="hljs-attribute">Location</span>: <span class="hljs-string">/web2/error.jsp</span></code></pre><div style="height: 1px;"></div><h5>Body</h5><pre><code><span class="hljs-doctype">&lt;!DOCTYPE html&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">html</span> <span class="hljs-attribute">lang</span>=<span class="hljs-value">"ru"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">meta</span> <span class="hljs-attribute">charset</span>=<span class="hljs-value">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">title</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-title">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-title">center</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">h1</span>&gt;</span>Error<span class="hljs-tag">&lt;/<span class="hljs-title">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-title">h2</span>&gt;</span>Произошла ошибка при обработке запроса<span class="hljs-tag">&lt;/<span class="hljs-title">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-title">center</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre><div style="height: 1px;"></div></div></div></div></div></section></div></div></div><p style="text-align: center;" class="text-muted">Generated by&nbsp;<a href="https://github.com/danielgtaylor/aglio" class="aglio">aglio</a>&nbsp;on 17 Oct 2025</p><script>/* eslint-env browser */
+/* eslint quotes: [2, "single"] */
+'use strict';
+
+/*
+  Determine if a string ends with another string.
+*/
+function endsWith(str, suffix) {
+    return str.indexOf(suffix, str.length - suffix.length) !== -1;
+}
+
+/*
+  Get a list of direct child elements by class name.
+*/
+function childrenByClass(element, name) {
+  var filtered = [];
+
+  for (var i = 0; i < element.children.length; i++) {
+    var child = element.children[i];
+    var classNames = child.className.split(' ');
+    if (classNames.indexOf(name) !== -1) {
+      filtered.push(child);
+    }
+  }
+
+  return filtered;
+}
+
+/*
+  Get an array [width, height] of the window.
+*/
+function getWindowDimensions() {
+  var w = window,
+      d = document,
+      e = d.documentElement,
+      g = d.body,
+      x = w.innerWidth || e.clientWidth || g.clientWidth,
+      y = w.innerHeight || e.clientHeight || g.clientHeight;
+
+  return [x, y];
+}
+
+/*
+  Collapse or show a request/response example.
+*/
+function toggleCollapseButton(event) {
+    var button = event.target.parentNode;
+    var content = button.parentNode.nextSibling;
+    var inner = content.children[0];
+
+    if (button.className.indexOf('collapse-button') === -1) {
+      // Clicked without hitting the right element?
+      return;
+    }
+
+    if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+        // Currently showing, so let's hide it
+        button.className = 'collapse-button';
+        content.style.maxHeight = '0px';
+    } else {
+        // Currently hidden, so let's show it
+        button.className = 'collapse-button show';
+        content.style.maxHeight = inner.offsetHeight + 12 + 'px';
+    }
+}
+
+function toggleTabButton(event) {
+    var i, index;
+    var button = event.target;
+
+    // Get index of the current button.
+    var buttons = childrenByClass(button.parentNode, 'tab-button');
+    for (i = 0; i < buttons.length; i++) {
+        if (buttons[i] === button) {
+            index = i;
+            button.className = 'tab-button active';
+        } else {
+            buttons[i].className = 'tab-button';
+        }
+    }
+
+    // Hide other tabs and show this one.
+    var tabs = childrenByClass(button.parentNode.parentNode, 'tab');
+    for (i = 0; i < tabs.length; i++) {
+        if (i === index) {
+            tabs[i].style.display = 'block';
+        } else {
+            tabs[i].style.display = 'none';
+        }
+    }
+}
+
+/*
+  Collapse or show a navigation menu. It will not be hidden unless it
+  is currently selected or `force` has been passed.
+*/
+function toggleCollapseNav(event, force) {
+    var heading = event.target.parentNode;
+    var content = heading.nextSibling;
+    var inner = content.children[0];
+
+    if (heading.className.indexOf('heading') === -1) {
+      // Clicked without hitting the right element?
+      return;
+    }
+
+    if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+      // Currently showing, so let's hide it, but only if this nav item
+      // is already selected. This prevents newly selected items from
+      // collapsing in an annoying fashion.
+      if (force || window.location.hash && endsWith(event.target.href, window.location.hash)) {
+        content.style.maxHeight = '0px';
+      }
+    } else {
+      // Currently hidden, so let's show it
+      content.style.maxHeight = inner.offsetHeight + 12 + 'px';
+    }
+}
+
+/*
+  Refresh the page after a live update from the server. This only
+  works in live preview mode (using the `--server` parameter).
+*/
+function refresh(body) {
+    document.querySelector('body').className = 'preload';
+    document.body.innerHTML = body;
+
+    // Re-initialize the page
+    init();
+    autoCollapse();
+
+    document.querySelector('body').className = '';
+}
+
+/*
+  Determine which navigation items should be auto-collapsed to show as many
+  as possible on the screen, based on the current window height. This also
+  collapses them.
+*/
+function autoCollapse() {
+  var windowHeight = getWindowDimensions()[1];
+  var itemsHeight = 64; /* Account for some padding */
+  var itemsArray = Array.prototype.slice.call(
+    document.querySelectorAll('nav .resource-group .heading'));
+
+  // Get the total height of the navigation items
+  itemsArray.forEach(function (item) {
+    itemsHeight += item.parentNode.offsetHeight;
+  });
+
+  // Should we auto-collapse any nav items? Try to find the smallest item
+  // that can be collapsed to show all items on the screen. If not possible,
+  // then collapse the largest item and do it again. First, sort the items
+  // by height from smallest to largest.
+  var sortedItems = itemsArray.sort(function (a, b) {
+    return a.parentNode.offsetHeight - b.parentNode.offsetHeight;
+  });
+
+  while (sortedItems.length && itemsHeight > windowHeight) {
+    for (var i = 0; i < sortedItems.length; i++) {
+      // Will collapsing this item help?
+      var itemHeight = sortedItems[i].nextSibling.offsetHeight;
+      if ((itemsHeight - itemHeight <= windowHeight) || i === sortedItems.length - 1) {
+        // It will, so let's collapse it, remove its content height from
+        // our total and then remove it from our list of candidates
+        // that can be collapsed.
+        itemsHeight -= itemHeight;
+        toggleCollapseNav({target: sortedItems[i].children[0]}, true);
+        sortedItems.splice(i, 1);
+        break;
+      }
+    }
+  }
+}
+
+/*
+  Initialize the interactive functionality of the page.
+*/
+function init() {
+    var i, j;
+
+    // Make collapse buttons clickable
+    var buttons = document.querySelectorAll('.collapse-button');
+    for (i = 0; i < buttons.length; i++) {
+        buttons[i].onclick = toggleCollapseButton;
+
+        // Show by default? Then toggle now.
+        if (buttons[i].className.indexOf('show') !== -1) {
+            toggleCollapseButton({target: buttons[i].children[0]});
+        }
+    }
+
+    var responseCodes = document.querySelectorAll('.example-names');
+    for (i = 0; i < responseCodes.length; i++) {
+        var tabButtons = childrenByClass(responseCodes[i], 'tab-button');
+        for (j = 0; j < tabButtons.length; j++) {
+            tabButtons[j].onclick = toggleTabButton;
+
+            // Show by default?
+            if (j === 0) {
+                toggleTabButton({target: tabButtons[j]});
+            }
+        }
+    }
+
+    // Make nav items clickable to collapse/expand their content.
+    var navItems = document.querySelectorAll('nav .resource-group .heading');
+    for (i = 0; i < navItems.length; i++) {
+        navItems[i].onclick = toggleCollapseNav;
+
+        // Show all by default
+        toggleCollapseNav({target: navItems[i].children[0]});
+    }
+}
+
+// Initial call to set up buttons
+init();
+
+window.onload = function () {
+    autoCollapse();
+    // Remove the `preload` class to enable animations
+    document.querySelector('body').className = '';
+};
+</script></body></html>
